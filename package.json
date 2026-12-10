@@ -1,0 +1,22 @@
+{
+  "name": "lizette-orozco-portfolio",
+  "version": "1.0.0",
+  "description": "Design and illustration portfolio for Lizette Orozco",
+  "scripts": {
+    "build": "vite build && node scripts/static-pages.mjs",
+    "preview": "vite preview",
+    "test": "npm run build && playwright test",
+    "dev": "vite",
+    "pdf": "node scripts/portfolio-pdf.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "vite": "^8.4.2"
+  },
+  "private": true
+}

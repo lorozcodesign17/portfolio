@@ -1,0 +1,1174 @@
+{
+  "work": {
+    "title": "Designs",
+    "description": "Brand identity, editorial print layout, and social media design portfolio by Lizette Orozco",
+    "heroEyebrow": "Lizette Orozco, San Francisco Bay Area",
+    "heroTitle": "Brand identity, print layout, and digital illustration",
+    "heroCopy": "Designing packaging, bilingual social campaigns, and community print publications for local food brands, powersports, and nonprofits",
+    "resumeUrl": "https://drive.google.com/file/d/1kTjtsFoyai8gGMdXzd7yBHlP3r_6v2uQ/view?usp=sharing",
+    "logo": "lizette-orozco.png",
+    "covers": [
+      {
+        "slug": "elk-grove-power-sports",
+        "title": "Elk Grove Power Sports",
+        "shortTitle": "Elk Grove Power Sports",
+        "subtitle": "Social media strategy and short-form video",
+        "category": "Social media",
+        "discipline": "social",
+        "disciplineLabel": "Social & content",
+        "year": "2026",
+        "timeline": "Dec 2025 – Mar 2026",
+        "sortDate": "2026-03",
+        "role": "Bilingual Social Media Coordinator",
+        "impact": "+80% followers, 32K monthly views, +75% engagement",
+        "description": "Led bilingual content direction, campaign graphics, and edited short-form reels across Instagram, TikTok, and YouTube",
+        "image": {
+          "url": "elk-grove-power-sports-6-1.webp",
+          "alt": "Isometric smartphone grid displaying Elk Grove Power Sports Instagram posts, event graphics, and video reels",
+          "width": 1200,
+          "height": 900
+        }
+      },
+      {
+        "slug": "panecitos-cris",
+        "title": "Panecitos Cris",
+        "shortTitle": "Panecitos Cris",
+        "subtitle": "Freelance brand identity and packaging",
+        "category": "Brand identity",
+        "discipline": "identity",
+        "disciplineLabel": "Brand identity",
+        "year": "2026",
+        "timeline": "2026",
+        "sortDate": "2026-02",
+        "role": "Freelance Brand Designer",
+        "impact": "Logo system, mascot illustration, bakery packaging",
+        "description": "Created a retro brand identity, illustrated cow mascot, and printed pastry packaging system for a neighborhood bakery",
+        "image": {
+          "url": "cover-copy-of-four-leaf-cafe-and-bakery-branding-and-identity.webp",
+          "alt": "Panecitos Cris printed pastry box, coffee cup, and checkerboard business card mockup",
+          "width": 1280,
+          "height": 1024
+        }
+      },
+      {
+        "slug": "four-leaf-cafe",
+        "title": "Four Leaf Café & Bakery",
+        "shortTitle": "Four Leaf Café & Bakery",
+        "subtitle": "Brand identity, packaging, and web concept",
+        "category": "Brand identity",
+        "discipline": "identity",
+        "disciplineLabel": "Brand identity",
+        "year": "2026",
+        "timeline": "2026",
+        "sortDate": "2026-01",
+        "role": "Brand, Packaging & UI Designer",
+        "impact": "Identity system, print collateral, live web prototype",
+        "description": "Designed a Frutiger Aero visual identity spanning drinkware, print menus, storefront signage, and a web prototype",
+        "image": {
+          "url": "cover-four-leaf-cafe.webp",
+          "alt": "Three Four Leaf Café & Bakery cups surrounded by floating bubbles, clover leaves, and a goldfish against blue sky",
+          "width": 1280,
+          "height": 1001
+        }
+      },
+      {
+        "slug": "miocar",
+        "title": "Míocar",
+        "shortTitle": "Míocar",
+        "subtitle": "Branding, illustration, and publication layout",
+        "category": "Print & illustration",
+        "discipline": "print",
+        "disciplineLabel": "Print & layout",
+        "year": "2025",
+        "timeline": "2025",
+        "sortDate": "2025-09",
+        "role": "Graphic Designer",
+        "impact": "Member handbook, coloring book, UC Davis partner mark",
+        "description": "Redesigned the member handbook, illustrated an outreach coloring book, and designed print collateral for an EV car-sharing nonprofit",
+        "image": {
+          "url": "cover-miocar.webp",
+          "alt": "Míocar educational coloring book cover and illustrated open spreads showing Central Valley landmarks",
+          "width": 519,
+          "height": 406
+        }
+      },
+      {
+        "slug": "yugen-social-media-design",
+        "title": "YUGEN Magazine",
+        "shortTitle": "YUGEN Magazine",
+        "subtitle": "Editorial social media systems and campaign graphics",
+        "category": "Social media",
+        "discipline": "social",
+        "disciplineLabel": "Social & content",
+        "year": "2025",
+        "timeline": "2025",
+        "sortDate": "2025-05",
+        "role": "Graphic Design Intern",
+        "impact": "100,000+ views across editorial carousels and templates",
+        "description": "Collaborated with copywriters and lead designers to produce beauty, wellness, and recipe posts for a digital publication",
+        "image": {
+          "url": "cover-yugen-social-media-design.webp",
+          "alt": "Grid of YUGEN Magazine beauty, recipe, and hair care editorial posts for Instagram",
+          "width": 1280,
+          "height": 1001
+        }
+      },
+      {
+        "slug": "beam-circular-internship-work",
+        "title": "BEAM Circular",
+        "shortTitle": "BEAM Circular",
+        "subtitle": "Print layout, data visualization, and brand strategy",
+        "category": "Print & layout",
+        "discipline": "print",
+        "disciplineLabel": "Print & layout",
+        "year": "2024",
+        "timeline": "2024",
+        "sortDate": "2024-08",
+        "role": "Graphic Design Intern",
+        "impact": "Tri-fold print suite, infographics, outreach collateral",
+        "description": "Translated circular bioeconomy research into brochures, infographics, and community graphics in the California Central Valley",
+        "image": {
+          "url": "cover-beam-circular-internship-work.webp",
+          "alt": "Reader holding a BEAM Circular educational tri-fold brochure outdoors",
+          "width": 1280,
+          "height": 1001
+        }
+      }
+    ],
+    "blocks": [],
+    "socials": [
+      "https://www.linkedin.com/in/lizette-orozco-546a41198/",
+      "https://www.instagram.com/liflorii/",
+      "mailto:lorozcodesign@gmail.com"
+    ]
+  },
+  "illustrations": {
+    "title": "Digital Illustration Gallery",
+    "description": "Original artwork created in Procreate and Adobe Photoshop across editorial posters, narrative scenes, and sketchbook studies",
+    "covers": [
+      {
+        "slug": "digital-illustrations",
+        "title": "Digital Illustration Gallery",
+        "year": "Procreate & Photoshop",
+        "description": "Procreate and Adobe Photoshop",
+        "image": {
+          "url": "cover-digital-illustrations.webp",
+          "alt": "Pastel pink and periwinkle clouds under a starry night sky with a crescent moon",
+          "width": 1080,
+          "height": 844
+        }
+      }
+    ],
+    "blocks": []
+  },
+  "contact": {
+    "title": "About Me",
+    "description": "California-based graphic designer and illustrator working across brand identity, print layout, and social strategy",
+    "socials": [
+      {
+        "label": "LinkedIn",
+        "handle": "Lizette Orozco",
+        "url": "https://www.linkedin.com/in/lizette-orozco-546a41198/"
+      },
+      {
+        "label": "Instagram",
+        "handle": "@liflorii",
+        "url": "https://www.instagram.com/liflorii/"
+      },
+      {
+        "label": "Pinterest",
+        "handle": "@loroz_co",
+        "url": "https://www.pinterest.com/loroz_co/_profile/"
+      },
+      {
+        "label": "Spotify",
+        "handle": "Personal playlists",
+        "url": "https://open.spotify.com/user/1232258325?si=adecbee8e27444e0"
+      }
+    ],
+    "blocks": [
+      {
+        "pictures": [
+          {
+            "url": "contact-1-1.webp",
+            "alt": "Portrait of Lizette Orozco against a lavender and sky-blue backdrop",
+            "width": 764,
+            "height": 764
+          }
+        ],
+        "paragraphs": [
+          "Hello, I’m Lizette\nI’m a Bay Area-based Latina graphic designer with a background in marketing and an emphasis on branding, illustration, and social media design. My work combines clear storytelling with organic forms, soft palettes, and tactile print details.\nAs a first-generation daughter of immigrants, I bring empathy, persistence, and direct collaboration to every brief. Born on St. Patrick’s Day, four-leaf clovers have stayed my personal mark across both client identity systems and studio sketchbooks."
+        ]
+      },
+      {
+        "paragraphs": [
+          "Skills and tools\nDesign Software: Adobe Illustrator, Photoshop, InDesign, XD, Canva, Procreate\nWeb & UX: Figma, Wix Studio, Adobe Portfolio, Squarespace, WordPress\nMarketing: Social Media Coordination and Management, Content Creation, Short-form Video Editing, Mailchimp\nCore Disciplines: Brand Identity, Typography, Print & Editorial Layout, Social Media Strategy, Illustration\nCollaboration: Google Workspace, Microsoft Office\nLanguages: English, Spanish"
+        ]
+      },
+      {
+        "paragraphs": [
+          "Direct Contact\n+1 (209) 851-6503\nlorozcodesign@gmail.com\nResume"
+        ],
+        "anchors": [
+          {
+            "text": "View Resume",
+            "url": "https://drive.google.com/file/d/1kTjtsFoyai8gGMdXzd7yBHlP3r_6v2uQ/view?usp=sharing"
+          }
+        ]
+      },
+      {
+        "pictures": [
+          {
+            "url": "contact-7-1.webp",
+            "alt": "Pastry cafe visit with iced coffee",
+            "caption": "Cafe sweets and iced drinks",
+            "width": 1070,
+            "height": 1492
+          },
+          {
+            "url": "contact-7-2.webp",
+            "alt": "Hello Kitty cafe visit",
+            "caption": "Hello Kitty cafe",
+            "width": 1060,
+            "height": 1296
+          },
+          {
+            "url": "contact-7-3.webp",
+            "alt": "Visiting the de Young Museum in San Francisco",
+            "caption": "JJBA at the de Young Museum",
+            "width": 1152,
+            "height": 1534
+          },
+          {
+            "url": "contact-7-4.webp",
+            "alt": "California coastal hillside overlooking the Golden Gate",
+            "caption": "Bay Area trails",
+            "width": 1124,
+            "height": 1430
+          },
+          {
+            "url": "contact-7-5.webp",
+            "alt": "Cat cafe latte art visit",
+            "caption": "Cats and coffee",
+            "width": 1142,
+            "height": 1506
+          },
+          {
+            "url": "contact-7-6.webp",
+            "alt": "Outdoors snapshot with friends",
+            "caption": "Time with friends",
+            "width": 1200,
+            "height": 1600
+          },
+          {
+            "url": "contact-7-7.webp",
+            "alt": "Autumn pumpkin patch outing",
+            "caption": "Fall pumpkin patch",
+            "width": 1186,
+            "height": 1600
+          }
+        ],
+        "paragraphs": [
+          "Outside of work\nI spend my free time drawing, drinking coffee around the Bay Area, playing Nintendo Switch games, and hunting down new cafes.\nI listen to indie music and K-pop, watch design video essays, and revisit sci-fi and magical girl series like Cardcaptor Sakura, Sailor Moon, and Madoka Magica. Live shows from Tyler, The Creator, grentperez, and ATEEZ—along with fellow independent illustrators online—keep me inspired."
+        ]
+      },
+      {
+        "paragraphs": [
+          "Links and music\nConnect through LinkedIn, Instagram, Pinterest, or put on my studio playlist while browsing"
+        ]
+      },
+      {
+        "frames": [
+          "https://open.spotify.com/embed/playlist/1EXgmSEKImu0fFWrKgw5UK?utm_source=generator"
+        ],
+        "frameTitle": "Latest Tunes playlist on Spotify"
+      }
+    ]
+  },
+  "elk-grove-power-sports": {
+    "title": "Elk Grove Power Sports Social Media Strategy",
+    "description": "Led bilingual social content direction, campaign graphics, and edited short-form video reels for a Sacramento-area powersports dealership",
+    "specs": {
+      "role": "Bilingual Social Media Coordinator",
+      "timeline": "December 2025 – March 2026",
+      "discipline": "Social media, campaign graphics, short-form video",
+      "tools": "CapCut, Adobe Express, Meta Business Suite, TikTok Studio"
+    },
+    "highlights": [
+      { "value": "+80%", "label": "Follower growth across IG, TikTok & YouTube" },
+      { "value": "32K", "label": "Monthly views on short-form reels" },
+      { "value": "+75%", "label": "Higher audience engagement vs baseline" },
+      { "value": "100K+", "label": "Views and 4,000 shares on top Instagram Reel" }
+    ],
+    "blocks": [
+      {
+        "pictures": [
+          {
+            "url": "elk-grove-power-sports-6-1.webp",
+            "alt": "Isometric smartphone grid showcasing Elk Grove Power Sports reels and feed designs",
+            "width": 1200,
+            "height": 900,
+            "caption": "Instagram and TikTok feed system across seasonal promos and reels"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "Campaign overview\nMarketing, social media strategy, short-form video\nIn my role as Bilingual Social Media Coordinator, I led content strategy across TikTok, Instagram, and YouTube, growing followers by over 80%. I produced and edited high-retention short-form videos in CapCut and Adobe Express that generated 32,000 monthly views, including an Instagram Reel reaching 100,000+ views and 4,000 shares.\nBy tracking posting analytics in Meta Business Suite and TikTok Studio, I adjusted release windows and visual hooks to raise overall engagement by 75% between December 2025 and March 2026."
+        ],
+        "chapter": "Campaign overview"
+      },
+      {
+        "paragraphs": [
+          "Deliverables and skills\nDeliverables\nTrend-driven vertical video feed, bilingual campaign graphics, seasonal showroom and event rollouts\nSkills\nSocial media strategy, video production, bilingual copywriting, analytics"
+        ]
+      },
+      {
+        "pictures": [
+          {
+            "url": "elk-grove-power-sports-7-1.webp",
+            "alt": "Three iPhone mockups showing Elk Grove Power Sports reels and Sportsmen Expo unit lineup carousel",
+            "width": 1200,
+            "height": 659,
+            "caption": "Vertical reel hooks and Sportsmen Expo unit carousel"
+          },
+          {
+            "url": "elk-grove-power-sports-1-1.webp",
+            "alt": "Elk Grove Power Sports primary swoosh wordmark badge",
+            "width": 772,
+            "height": 428,
+            "caption": "Dealership wordmark applied across campaign templates",
+            "frame": "badge"
+          }
+        ],
+        "chapter": "Social assets"
+      },
+      {
+        "paragraphs": [
+          "Reels and TikTok highlights"
+        ],
+        "chapter": "Video highlights"
+      },
+      {
+        "frames": [
+          "https://www-ccv.adobe.io/v1/player/ccv/KZBdHRNcMxk/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
+          "https://www-ccv.adobe.io/v1/player/ccv/UICRm3vGMFp/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View"
+        ],
+        "frameTitles": [
+          "Short-form Reel: Riding season trend",
+          "Short-form Reel: Showroom vehicle walkaround"
+        ]
+      },
+      {
+        "paragraphs": [
+          "Short-form production\nDirected, filmed, edited, and subtitled fast-paced vertical reels aligned with platform audio trends and dealership inventory launches."
+        ],
+        "anchors": [
+          {
+            "text": "Instagram @egpowersports",
+            "url": "https://www.instagram.com/egpowersports/?hl=en"
+          },
+          {
+            "text": "TikTok @elkgrovepowersports",
+            "url": "https://www.tiktok.com/@elkgrovepowersports"
+          },
+          {
+            "text": "Facebook Page",
+            "url": "https://www.facebook.com/EGpowersport"
+          }
+        ]
+      }
+    ],
+    "accent": "#a64020"
+  },
+  "panecitos-cris": {
+    "title": "Panecitos Cris Brand Identity",
+    "description": "Freelance brand identity, bilingual cow mascot logo, and packaging suite for a Mexican-inspired bakery",
+    "specs": {
+      "role": "Freelance Brand Designer",
+      "timeline": "2026",
+      "discipline": "Brand identity, packaging, mascot illustration",
+      "tools": "Adobe Illustrator, Photoshop, Figma, Canva"
+    },
+    "blocks": [
+      {
+        "pictures": [
+          {
+            "url": "copy-of-four-leaf-cafe-and-bakery-branding-and-identity-1-1.webp",
+            "alt": "Panecitos Cris kraft bakery box, coffee cup, and lime checkerboard business card",
+            "width": 1200,
+            "height": 840,
+            "caption": "Bakery packaging and loyalty card mockup"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "Panecitos Cris\nBrand identity, packaging, mascot design\nPanecitos Cris is a neighborhood bakery selling Mexican-inspired pastries with a warm, retro visual personality. Working directly with the owner, I built the identity system from scratch—designing the custom cow mascot, display wordmark, bilingual slogan, packaging boxes, and print collateral."
+        ],
+        "chapter": "Overview"
+      },
+      {
+        "paragraphs": [
+          "Strategic focus\nTools\nAdobe Illustrator, Photoshop, Figma, Canva\nStrategic Focus\nPair warm Mexican folk color contrasts and checkerboard tiles with an illustrated mascot so takeout boxes and cups carry immediate shelf personality."
+        ]
+      },
+      {
+        "paragraphs": [
+          "Logo and mascot system"
+        ],
+        "chapter": "Logo"
+      },
+      {
+        "pictures": [
+          {
+            "url": "copy-of-four-leaf-cafe-and-bakery-branding-and-identity-6-1.webp",
+            "alt": "Panecitos Cris primary script emblem and cow mascot next to PC monogram mark",
+            "width": 1200,
+            "height": 690,
+            "caption": "Primary mascot wordmark and secondary PC stamp mark"
+          },
+          {
+            "url": "copy-of-four-leaf-cafe-and-bakery-branding-and-identity-6-2.webp",
+            "alt": "Panecitos Cris color palette and typographic lockup sheet",
+            "width": 1200,
+            "height": 1203,
+            "caption": "Color palette and secondary badge lockups"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "Product mockups and print collateral"
+        ],
+        "chapter": "Product mockups"
+      },
+      {
+        "pictures": [
+          {
+            "url": "copy-of-four-leaf-cafe-and-bakery-branding-and-identity-10-1.webp",
+            "alt": "Panecitos Cris hot beverage cup, pastry box, and patterned business card suite",
+            "width": 1200,
+            "height": 840,
+            "caption": "Countertop packaging suite and takeaway box"
+          },
+          {
+            "url": "copy-of-four-leaf-cafe-and-bakery-branding-and-identity-10-2.webp",
+            "alt": "Checkerboard flower pattern applied across printed bakery stationery",
+            "width": 1200,
+            "height": 1203,
+            "caption": "Floral checkerboard business card and sticker system"
+          },
+          {
+            "url": "copy-of-four-leaf-cafe-and-bakery-branding-and-identity-10-3.webp",
+            "alt": "Panecitos Cris printed menus, gift bags, and stamped pastry packaging",
+            "width": 1200,
+            "height": 800,
+            "caption": "Full print application and retail touchpoints"
+          }
+        ]
+      }
+    ],
+    "accent": "#a83659"
+  },
+  "four-leaf-cafe": {
+    "title": "Four Leaf Café & Bakery",
+    "description": "Brand strategy, packaging system, illustration, and web prototype inspired by early-2000s Frutiger Aero print aesthetics",
+    "specs": {
+      "role": "Brand, Packaging & UI Designer",
+      "timeline": "2026",
+      "discipline": "Brand identity, packaging, menu and web design",
+      "tools": "Adobe Creative Suite, Figma, Canva, GitHub"
+    },
+    "blocks": [
+      {
+        "pictures": [
+          {
+            "url": "four-leaf-cafe-1-1.webp",
+            "mat": "four-leaf",
+            "alt": "Three Four Leaf Café & Bakery cups with bubbles, clovers, and a goldfish",
+            "width": 1200,
+            "height": 914,
+            "caption": "Cup packaging mockup"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "Four Leaf Café & Bakery\nIdentity, packaging, experience design\nFour Leaf Café is a cafe concept centered on luck, crisp airiness, and playful early-2000s nostalgia. Drawing on Frutiger Aero graphics, the identity pairs emerald greens, translucent water droplets, and clover motifs across drink cups, printed menus, outdoor signage, and a live web prototype.\nThis self-initiated project also explores my long-term goal of opening a neighborhood bakery and cafe."
+        ],
+        "chapter": "Overview"
+      },
+      {
+        "paragraphs": [
+          "Strategic focus\nTools\nAdobe Creative Suite, Figma, Canva, GitHub, Google Gemini\nStrategic Focus\nAdapt early-2000s Frutiger Aero optimism into structured hospitality packaging and digital ordering flows readable to younger customers."
+        ]
+      },
+      {
+        "paragraphs": [
+          "Logo and pattern language"
+        ],
+        "chapter": "Logo"
+      },
+      {
+        "pictures": [
+          {
+            "url": "four-leaf-cafe-6-1.webp",
+            "alt": "Four Leaf Café primary geometric clover logomark and wordmark lockup",
+            "width": 1200,
+            "height": 1200,
+            "caption": "Primary geometric clover symbol and wordmark"
+          },
+          {
+            "url": "four-leaf-cafe-6-2.webp",
+            "alt": "Four Leaf Café brand color system, checkerboard pattern, and typographic guidelines",
+            "width": 1200,
+            "height": 1199,
+            "caption": "Brand guidelines, pattern tiles, and type pairings"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "Packaging and environmental mockups"
+        ],
+        "chapter": "Brand applications"
+      },
+      {
+        "pictures": [
+          {
+            "url": "four-leaf-cafe-10-1.webp",
+            "alt": "Four Leaf Café merchandise lineup with woven tote, ceramic mug, iced drinks, cake box, and matcha slice",
+            "width": 1200,
+            "height": 779,
+            "caption": "Retail, drinkware, and pastry box suite"
+          },
+          {
+            "url": "four-leaf-cafe-10-2.webp",
+            "alt": "Emerald and cream checkerboard clover canvas tote bag mockup",
+            "width": 1200,
+            "height": 900,
+            "caption": "Tote bag merchandise pattern"
+          },
+          {
+            "url": "four-leaf-cafe-10-3.webp",
+            "alt": "Charmed with every sip iced drink poster mounted on a sunny concrete wall",
+            "width": 1200,
+            "height": 900,
+            "caption": "Environmental poster activation"
+          },
+          {
+            "url": "four-leaf-cafe-10-4.webp",
+            "alt": "Die-cut four-leaf clover and beverage branding stickers",
+            "width": 1200,
+            "height": 827,
+            "caption": "Die-cut brand stickers"
+          },
+          {
+            "url": "four-leaf-cafe-10-5.webp",
+            "alt": "Storefront swinging metal cafe signage bearing the Four Leaf mark",
+            "width": 1156,
+            "height": 1600,
+            "caption": "Storefront hanging blade sign"
+          },
+          {
+            "url": "four-leaf-cafe-10-6.webp",
+            "alt": "Outdoor wooden sandwich board sidewalk menu display",
+            "width": 1015,
+            "height": 824,
+            "caption": "Sidewalk A-frame signage"
+          },
+          {
+            "url": "four-leaf-cafe-10-7.webp",
+            "alt": "Alternating green and blue seasonal drink sidewalk display",
+            "width": 976,
+            "height": 1050,
+            "caption": "Seasonal promotion board"
+          },
+          {
+            "url": "four-leaf-cafe-10-8.webp",
+            "alt": "Minimalist emerald paper cup alongside printed counter menu",
+            "width": 1200,
+            "height": 900,
+            "caption": "Menu layout and hot cup pairing"
+          },
+          {
+            "url": "four-leaf-cafe-10-9.webp",
+            "alt": "Three-panel outdoor transit billboard triptych showcasing cafe drinks and strawberry concha",
+            "width": 1200,
+            "height": 900,
+            "caption": "Poster series brand activation"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "Web experience prototype"
+        ],
+        "chapter": "Website"
+      },
+      {
+        "pictures": [
+          {
+            "url": "four-leaf-cafe-12-1.webp",
+            "alt": "Four Leaf Café interactive desktop website hero and clover navigation bar",
+            "width": 1200,
+            "height": 725,
+            "caption": "Desktop landing page interface"
+          },
+          {
+            "url": "four-leaf-cafe-12-2.webp",
+            "alt": "Four Leaf Café digital menu grid and bakery item cards",
+            "width": 1200,
+            "height": 840,
+            "caption": "Interactive drink and pastry menu"
+          },
+          {
+            "url": "four-leaf-cafe-12-3.webp",
+            "alt": "Four Leaf Café mobile ordering screens displayed side by side",
+            "width": 1200,
+            "height": 614,
+            "caption": "Responsive mobile menu and order flow"
+          },
+          {
+            "url": "four-leaf-cafe-12-4.webp",
+            "alt": "Four Leaf Café rewards and story screens on mobile viewports",
+            "width": 1200,
+            "height": 615,
+            "caption": "Rewards and brand story views"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          {
+            "text": "Visit Live Prototype Site",
+            "url": "https://lorozcodesign17.github.io/fourleaf/"
+          }
+        ]
+      }
+    ],
+    "accent": "#167658"
+  },
+  "miocar": {
+    "title": "Míocar Branding, Illustration & Layout",
+    "description": "Designed a member handbook, illustrated an outreach coloring book, and crafted partnership branding for an EV car-sharing nonprofit in the California Central Valley",
+    "specs": {
+      "role": "Graphic Designer",
+      "timeline": "2025",
+      "discipline": "Publication layout, illustration, co-branding",
+      "tools": "Adobe InDesign, Illustrator, Photoshop, Procreate"
+    },
+    "blocks": [
+      {
+        "pictures": [
+          {
+            "url": "miocar-1-1.webp",
+            "alt": "Míocar printed outreach booklets arranged in a woven tray",
+            "width": 1200,
+            "height": 933,
+            "caption": "Printed outreach handbook suite"
+          },
+          {
+            "url": "miocar-1-2.webp",
+            "alt": "Míocar coloring book cover and open illustrated spread",
+            "width": 1200,
+            "height": 747,
+            "caption": "Community outreach coloring book"
+          }
+        ]
+      },
+      {
+        "pictures": [
+          {
+            "url": "miocar-4-1.webp",
+            "alt": "Míocar outreach campaign overview banner with electric vehicle imagery",
+            "width": 1200,
+            "height": 675,
+            "caption": "Program visual overview"
+          },
+          {
+            "url": "miocar-4-2.webp",
+            "alt": "Hands reading the Míocar driver guidebook inside an electric car",
+            "width": 1200,
+            "height": 900,
+            "caption": "Driver handbook in vehicle context"
+          },
+          {
+            "url": "miocar-4-3.webp",
+            "alt": "Community outreach event display showing illustrated Míocar materials",
+            "width": 1200,
+            "height": 800,
+            "caption": "Community tabling collateral"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "Overview\nGraphic Designer\nTranslated Míocar’s clean-mobility nonprofit mission into clear, approachable outreach materials. I restructured and redesigned the multi-page member handbook, designed a co-branded logo for the UC Davis partnership, and illustrated custom coloring book pages featuring Central Valley landmarks for community events."
+        ],
+        "chapter": "Overview"
+      },
+      {
+        "paragraphs": [
+          "Tools and focus\nTools\nAdobe InDesign, Illustrator, Photoshop, Procreate, Google Gemini\nKey Skills\nPublication design, logo design, illustration, print production, cross-functional collaboration"
+        ]
+      },
+      {
+        "paragraphs": [
+          "Redesigned member handbook"
+        ],
+        "chapter": "Member handbook"
+      },
+      {
+        "pictures": [
+          {
+            "url": "miocar-9-1.webp",
+            "alt": "Míocar Member Handbook cover page design",
+            "width": 938,
+            "height": 1210,
+            "caption": "Handbook cover layout"
+          },
+          {
+            "url": "miocar-9-2.webp",
+            "alt": "Welcome and how Míocar works instructional page spread",
+            "width": 932,
+            "height": 1214,
+            "caption": "Onboarding and service overview page"
+          },
+          {
+            "url": "miocar-9-3.webp",
+            "alt": "Membership eligibility and reservation steps diagram",
+            "width": 936,
+            "height": 1210,
+            "caption": "Reservation and driver requirements"
+          },
+          {
+            "url": "miocar-9-4.webp",
+            "alt": "Electric vehicle charging and hub return checklist layout",
+            "width": 934,
+            "height": 1210,
+            "caption": "EV charging and return instructions"
+          },
+          {
+            "url": "miocar-9-5.webp",
+            "alt": "Safety guidelines and roadside assistance reference page",
+            "width": 936,
+            "height": 1214,
+            "caption": "Member safety and roadside support"
+          },
+          {
+            "url": "miocar-9-6.webp",
+            "alt": "Handbook back cover with community resources and contact information",
+            "width": 938,
+            "height": 1216,
+            "caption": "Resource directory back cover"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          {
+            "text": "View Full Guidebook",
+            "url": "https://drive.google.com/file/d/1IEQmXJ5LQdMNvUc3hZ34k_peAe-pMzO9/view?usp=sharing"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "Illustrated outreach coloring book"
+        ],
+        "chapter": "Coloring book"
+      },
+      {
+        "pictures": [
+          {
+            "url": "miocar-12-1.webp",
+            "alt": "Illustrated coloring book cover showing an electric hatchback plugged into a charger",
+            "width": 932,
+            "height": 1212,
+            "caption": "Coloring book front cover"
+          },
+          {
+            "url": "miocar-12-2.webp",
+            "alt": "Line art coloring page featuring an EV parked outside Stockton civic architecture",
+            "width": 934,
+            "height": 1218,
+            "caption": "Haggin Museum and Stockton scene"
+          },
+          {
+            "url": "miocar-12-3.webp",
+            "alt": "Line art illustration of downtown Tracy clock tower with a Míocar electric vehicle",
+            "width": 934,
+            "height": 1210,
+            "caption": "Downtown Tracy landmark illustration"
+          },
+          {
+            "url": "miocar-12-4.webp",
+            "alt": "Two-page panoramic coloring spread celebrating Central Valley community hubs",
+            "width": 1200,
+            "height": 927,
+            "caption": "Center spread illustration"
+          },
+          {
+            "url": "miocar-12-5.webp",
+            "alt": "Interactive activity page teaching clean energy concepts to young readers",
+            "width": 936,
+            "height": 1210,
+            "caption": "Clean mobility activity sheet"
+          },
+          {
+            "url": "miocar-12-6.webp",
+            "alt": "Closing coloring page illustrating family EV charging and park scenery",
+            "width": 934,
+            "height": 1216,
+            "caption": "Community park and charger spread"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          {
+            "text": "View Full Coloring Book",
+            "url": "https://drive.google.com/file/d/1ldBynW3Jct7ymIJn3UGuGzS9TscJbN15/view?usp=drive_link"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "UC Davis x Míocar collaborative logo"
+        ],
+        "chapter": "Collaborative logo"
+      },
+      {
+        "pictures": [
+          {
+            "url": "miocar-15-1.webp",
+            "alt": "UCDEV x Míocar partnership banner and co-branded logomark presentation",
+            "width": 1200,
+            "height": 675,
+            "caption": "Partnership lockup on campaign banner"
+          },
+          {
+            "url": "miocar-15-2.webp",
+            "alt": "Standalone circular emblem uniting UCDEV and Míocar typography",
+            "width": 1200,
+            "height": 1200,
+            "caption": "Standalone collaborative badge"
+          }
+        ]
+      }
+    ],
+    "accent": "#4b6e32"
+  },
+  "yugen-social-media-design": {
+    "title": "YUGEN Magazine Social Media Design",
+    "description": "Collaborated with copywriters and lead designers to design beauty, wellness, and recipe posts for Skin Anarchy’s digital magazine",
+    "specs": {
+      "role": "Graphic Design Intern",
+      "timeline": "2025",
+      "discipline": "Social media strategy, editorial design",
+      "tools": "Adobe Illustrator, Canva, Instagram, TikTok"
+    },
+    "highlights": [
+      { "value": "100K+", "label": "Views driven across Instagram and TikTok" },
+      { "value": "4", "label": "Designers shipping weekly editorial series" }
+    ],
+    "blocks": [
+      {
+        "pictures": [
+          {
+            "url": "yugen-social-media-design-1-1.webp",
+            "alt": "Grid of YUGEN Magazine beauty, recipe, and hair care editorial posts",
+            "width": 1200,
+            "height": 900,
+            "caption": "Editorial social campaign grid"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "Skin Anarchy — YUGEN Magazine\nSocial media strategy, editorial design, brand consistency\nYUGEN Magazine is an editorial beauty and lifestyle publication created by Skin Anarchy to share skincare education, wellness rituals, travel notes, and seasonal recipes.\nAs a Graphic Design Intern, I produced Instagram and TikTok posts using Adobe Illustrator and Canva that drove over 100,000 views while maintaining a weekly publishing schedule. Alongside a team of three lead designers, I turned editorial briefs into reusable carousels and typography-led layout templates."
+        ],
+        "chapter": "Overview"
+      },
+      {
+        "paragraphs": [
+          "Deliverables and skills\nDeliverables\nInstagram carousels, TikTok visual graphics, reusable editorial social templates\nSkills\nBrand guideline adherence, editorial typography, layout systems, creative team collaboration"
+        ]
+      },
+      {
+        "pictures": [
+          {
+            "url": "yugen-social-media-design-6-1.webp",
+            "alt": "YUGEN Magazine multi-slide social posts in mobile context",
+            "width": 1200,
+            "height": 641,
+            "caption": "Editorial carousels and seasonal stories"
+          }
+        ],
+        "chapter": "Social posts",
+        "anchors": [
+          {
+            "text": "Instagram @sa.yugen",
+            "url": "https://www.instagram.com/sa.yugen/"
+          },
+          {
+            "text": "TikTok @yugenmag",
+            "url": "https://www.tiktok.com/@yugenmag"
+          }
+        ]
+      }
+    ],
+    "accent": "#8c4664"
+  },
+  "beam-circular-internship-work": {
+    "title": "BEAM Circular Print Layout & Brand Strategy",
+    "description": "Distilled technical circular bioeconomy concepts into brochures, infographics, and community graphics for a California Central Valley nonprofit",
+    "specs": {
+      "role": "Graphic Design Intern",
+      "timeline": "2024",
+      "discipline": "Print collateral, information graphics, strategy",
+      "tools": "Adobe InDesign, Illustrator, Photoshop"
+    },
+    "blocks": [
+      {
+        "pictures": [
+          {
+            "url": "beam-circular-internship-work-1-1.webp",
+            "alt": "Reader holding an open BEAM Circular tri-fold outreach brochure",
+            "width": 1200,
+            "height": 926,
+            "caption": "Outreach brochure in use"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "BEAM Circular branding and marketing\nNonprofit, sustainability, circular bioeconomy\nTranslated technical bioeconomy research into accessible print brochures, infographics, and social visuals for a California Central Valley nonprofit. Collaborated directly with stakeholders to follow brand guidelines while keeping material clear for growers, educators, local businesses, and policymakers."
+        ],
+        "chapter": "Overview"
+      },
+      {
+        "paragraphs": [
+          "Deliverables and focus\nDeliverables\nTri-fold print collateral, community flyers, educational social graphics, data visualizations\nSkills\nBrand adherence, technical simplification, audience-focused information design, print production"
+        ]
+      },
+      {
+        "paragraphs": [
+          "Print deliverables"
+        ],
+        "chapter": "Print deliverables"
+      },
+      {
+        "pictures": [
+          {
+            "url": "beam-circular-internship-work-6-1.webp",
+            "alt": "Front and inside spreads of the BEAM Circular tri-fold mission brochure",
+            "width": 1200,
+            "height": 908,
+            "caption": "Tri-fold brochure interior panels"
+          },
+          {
+            "url": "beam-circular-internship-work-6-2.webp",
+            "alt": "BEAM Circular community bioeconomy event mailer and fact sheet",
+            "width": 1086,
+            "height": 864,
+            "caption": "Regional workforce and event fact sheet"
+          },
+          {
+            "url": "beam-circular-internship-work-6-3.webp",
+            "alt": "Back panel and printed impact overview folded for distribution",
+            "width": 1200,
+            "height": 992,
+            "caption": "Print collateral and QR outreach card"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "Social media infographics"
+        ],
+        "chapter": "Social infographics"
+      },
+      {
+        "pictures": [
+          {
+            "url": "beam-circular-internship-work-8-1.webp",
+            "alt": "BEAM Circular square infographic explaining the circular bioeconomy",
+            "width": 1200,
+            "height": 1196,
+            "caption": "What is the circular bioeconomy"
+          },
+          {
+            "url": "beam-circular-internship-work-8-2.webp",
+            "alt": "Infographic highlighting sustainable agricultural waste conversion in the Central Valley",
+            "width": 1200,
+            "height": 1196,
+            "caption": "Transforming agricultural inputs"
+          },
+          {
+            "url": "beam-circular-internship-work-8-3.webp",
+            "alt": "Carousel slide visualizing regional biomanufacturing job pathways",
+            "width": 1200,
+            "height": 1200,
+            "caption": "Regional career sectors infographic"
+          },
+          {
+            "url": "beam-circular-internship-work-8-4.webp",
+            "alt": "Community partnership social infographic",
+            "width": 1200,
+            "height": 1200,
+            "caption": "Community and partner overview"
+          },
+          {
+            "url": "beam-circular-internship-work-8-5.webp",
+            "alt": "Educational slide breaking down the renewable materials lifecycle",
+            "width": 1200,
+            "height": 1191,
+            "caption": "Renewable lifecycle diagram"
+          },
+          {
+            "url": "beam-circular-internship-work-8-6.webp",
+            "alt": "Event announcement and stakeholder summit social graphic",
+            "width": 1200,
+            "height": 1201,
+            "caption": "Regional stakeholder announcement"
+          },
+          {
+            "url": "beam-circular-internship-work-8-7.webp",
+            "alt": "Infographic inviting Central Valley partners to collaborate",
+            "width": 1200,
+            "height": 1196,
+            "caption": "Partner engagement callout"
+          }
+        ]
+      }
+    ],
+    "accent": "#1b6481"
+  },
+  "digital-illustrations": {
+    "title": "Digital Illustration Gallery",
+    "description": "Original artwork created in Procreate and Adobe Photoshop spanning posters, environments, character pieces, and sketchbook studies",
+    "blocks": [
+      {
+        "pictures": [
+          {
+            "url": "digital-illustrations-1-1.webp",
+            "title": "New York Street Poster",
+            "category": "posters",
+            "medium": "Procreate",
+            "year": "2023",
+            "alt": "Editorial comic-style NYC brownstone street scene framed with bold New York lettering",
+            "width": 989,
+            "height": 1600
+          },
+          {
+            "url": "digital-illustrations-1-2.webp",
+            "title": "AIGA New York Design Conference",
+            "category": "posters",
+            "medium": "Photoshop & Illustrator",
+            "year": "2023",
+            "alt": "Graphic conference poster featuring New York subway lines, pizza slice, soda can, and I Heart NY keychain",
+            "width": 1037,
+            "height": 1600
+          },
+          {
+            "url": "digital-illustrations-1-3.webp",
+            "title": "Ladybug on Heart Leaf",
+            "category": "scenes",
+            "medium": "Procreate study",
+            "alt": "Soft digital painting of a red spotted ladybug perched on a sunlit green heart-shaped leaf",
+            "width": 1200,
+            "height": 736
+          },
+          {
+            "url": "digital-illustrations-1-4.webp",
+            "title": "Starlit Pastel Clouds",
+            "category": "scenes",
+            "medium": "Procreate",
+            "alt": "Pastel rose and lavender clouds beneath a twilight indigo sky and crescent moon",
+            "width": 1080,
+            "height": 1080
+          },
+          {
+            "url": "digital-illustrations-1-5.webp",
+            "title": "Smiski & Four-Leaf Clovers",
+            "category": "scenes",
+            "medium": "Procreate & Photoshop",
+            "alt": "Mint green figurine working on a laptop framed by four-leaf clovers and pastel stars",
+            "width": 1080,
+            "height": 1080
+          },
+          {
+            "url": "digital-illustrations-1-6.webp",
+            "title": "Sunlit Park Bench",
+            "category": "scenes",
+            "medium": "Procreate",
+            "alt": "Quiet park path with dappled light, warm wooden benches, and glowing butterflies",
+            "width": 1080,
+            "height": 1080
+          },
+          {
+            "url": "digital-illustrations-1-7.webp",
+            "title": "Rosewater Koi & Lotus Pond",
+            "category": "scenes",
+            "medium": "Procreate",
+            "alt": "Monochrome sakura pink overhead study of two koi fish gliding past lotus blossoms",
+            "width": 1080,
+            "height": 1080
+          },
+          {
+            "url": "digital-illustrations-1-8.webp",
+            "title": "Día de los Muertos Community Fiesta",
+            "category": "posters",
+            "medium": "Procreate poster",
+            "year": "2023",
+            "alt": "Stockton community fiesta poster with folklorico dancers on a marigold path beneath papel picado banners",
+            "width": 1095,
+            "height": 1600
+          },
+          {
+            "url": "digital-illustrations-1-9.webp",
+            "title": "Stockton Cafe Promenade",
+            "category": "scenes",
+            "medium": "Procreate",
+            "alt": "Narrative scene of two friends talking along a tree-lined Stockton street beside an outdoor cafe chess table",
+            "width": 1200,
+            "height": 800
+          },
+          {
+            "url": "digital-illustrations-1-10.webp",
+            "title": "Marine Life Sketchbook I",
+            "category": "sketches",
+            "medium": "Procreate pencil study",
+            "paperBg": true,
+            "alt": "Two-tone red and indigo sketch sheet studying a jellyfish, koi, hermit crab, shells, and seagull",
+            "width": 1200,
+            "height": 1200
+          },
+          {
+            "url": "digital-illustrations-1-11.webp",
+            "title": "Busan Is Good Travel Sheet",
+            "category": "sketches",
+            "medium": "Procreate travel sketch",
+            "paperBg": true,
+            "alt": "Observational travel sketch combining Busan sky capsule coastal trains, pig sculptures, and tetrapods",
+            "width": 1200,
+            "height": 1025
+          },
+          {
+            "url": "digital-illustrations-1-12.webp",
+            "title": "Fish Species Sketchbook II",
+            "category": "sketches",
+            "medium": "Procreate pencil study",
+            "paperBg": true,
+            "alt": "Gesture study sheet in blue and terracotta pencil capturing nine tropical and freshwater fish forms",
+            "width": 1200,
+            "height": 840
+          }
+        ]
+      }
+    ]
+  }
+}
