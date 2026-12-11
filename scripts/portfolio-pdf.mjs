@@ -16,9 +16,7 @@ const artworks = Object.fromEntries(Object.values(pages).flatMap(({ blocks = [] 
   blocks.flatMap(({ pictures = [] }) => pictures.map((picture) => [picture.url, picture]))
 ));
 
-const sortedProjects = [...pages.work.covers].sort((a, b) =>
-  (b.sortDate || b.year).localeCompare(a.sortDate || a.year)
-);
+const sortedProjects = pages.work.covers;
 
 const selectionBySlug = {
   'elk-grove-power-sports': [
@@ -27,7 +25,7 @@ const selectionBySlug = {
   ],
   'panecitos-cris': [
     ['copy-of-four-leaf-cafe-and-bakery-branding-and-identity-1-1.webp', 'Bakery packaging & loyalty card'],
-    ['copy-of-four-leaf-cafe-and-bakery-branding-and-identity-10-3.webp', 'Printed collateral & bags'],
+    ['copy-of-four-leaf-cafe-and-bakery-branding-and-identity-10-3.webp', 'Checkerboard & daisy business cards'],
   ],
   'four-leaf-cafe': [
     ['four-leaf-cafe-1-1.webp', 'Cup & beverage packaging'],

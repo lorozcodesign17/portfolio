@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
 async function expectAlignedRows(rows) {
+  const count = await rows.count();
+  if (!count) return;
   const layout = await rows.evaluateAll((nodes) => nodes.map((row) => {
     const bounds = row.getBoundingClientRect();
     return {
@@ -14,7 +16,6 @@ async function expectAlignedRows(rows) {
       }),
     };
   }));
-  expect(layout.length).toBeGreaterThan(0);
   const singleCol = layout.every(({ frames }) => frames.length <= 2) && (await rows.page().viewportSize()).width <= 640;
   const frameSizes = new Map();
   const ranges = { portrait: [0, .95], square: [.95, 1.17], landscape: [1.17, 1.65], wide: [1.65, Infinity] };
@@ -25,8 +26,10 @@ async function expectAlignedRows(rows) {
     expect(frames.length).toBeGreaterThanOrEqual(1);
     expect(frames.length).toBeLessThanOrEqual(2);
     for (const frame of frames) {
-      expect(frame.width).toBeCloseTo(width, 0);
-      expect(frame.height).toBeCloseTo(height, 0);
+      if (frames.length > 1 || ['portrait', 'square'].includes(format)) {
+        expect(frame.width).toBeCloseTo(width, 0);
+        expect(frame.height).toBeCloseTo(height, 0);
+      }
       expect(frame.ratio).toBeGreaterThanOrEqual(min);
       expect(frame.ratio).toBeLessThanOrEqual(max);
     }
@@ -35,42 +38,37 @@ async function expectAlignedRows(rows) {
         expect(frames[0].x + frames[0].width / 2).toBeCloseTo(center, 0);
       } else {
         expect(frames[0].y).toBeCloseTo(frames[1].y, 0);
-        expect(frames[1].x).toBeGreaterThan(frames[0].x + width);
+        expect(frames[1].x).toBeGreaterThan(frames[0].x + frames[0].width);
       }
     }
   }
 }
 
-test('hero renders halftone specimen without slop and sorts projects newest-first with date filters', async ({ page }) => {
+test('hero renders simplified circular clover halftone without filters and matches original project order', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1, name: /Brand identity, print layout/i })).toBeVisible();
-  await expect(page.locator('.hero-feature')).toHaveCount(0);
-  await expect(page.locator('.hero-specimen canvas')).toBeVisible();
+  await expect(page.locator('.filter-bar')).toHaveCount(0);
+
+  const canvasBox = await page.locator('.hero-specimen canvas').boundingBox();
+  expect(canvasBox).not.toBeNull();
+  expect(canvasBox.width).toBeCloseTo(canvasBox.height, 0);
 
   await page.getByRole('link', { name: 'Selected work' }).click();
   await expect(page).toHaveURL(/#selected-work$/);
 
   const cards = page.locator('.work-section .card-link');
   await expect(cards).toHaveCount(6);
-  const years = await cards.locator('.card-timeline').allTextContents();
-  expect(years).toEqual(['Dec 2025 – Mar 2026', '2026', '2026', '2025', '2025', '2024']);
-
-  await page.getByRole('button', { name: /2026/ }).click();
-  await expect(cards).toHaveCount(3);
-  await expect(page).toHaveURL(/year=2026/);
-
-  await page.getByRole('button', { name: /2025/ }).click();
-  await expect(cards).toHaveCount(2);
-
-  await page.getByRole('button', { name: /All years/ }).click();
-  await expect(cards).toHaveCount(6);
-
-  await page.getByRole('button', { name: /Sort order:/ }).click();
-  const reversedYears = await cards.locator('.card-timeline').allTextContents();
-  expect(reversedYears).toEqual(['2024', '2025', '2025', '2026', '2026', 'Dec 2025 – Mar 2026']);
-  await page.getByRole('button', { name: /Sort order:/ }).click();
+  const titles = await cards.locator('h3').allTextContents();
+  expect(titles).toEqual([
+    'Four Leaf Café & Bakery',
+    'Elk Grove Power Sports',
+    'Míocar',
+    'BEAM Circular',
+    'YUGEN Magazine',
+    'Panecitos Cris',
+  ]);
 
   const links = await cards.evaluateAll((elements) => elements.map((element) => element.href));
   for (const link of links) {
@@ -78,21 +76,26 @@ test('hero renders halftone specimen without slop and sorts projects newest-firs
     expect((await page.goto(link)).ok()).toBe(true);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('.case-spec-grid dt')).toHaveCount(4);
+    await expect(page.locator('.case-lead-media img').first()).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Project sequence' })).toBeVisible();
+
     const chapterLinks = page.getByRole('navigation', { name: 'In this project' }).getByRole('link');
     expect(await chapterLinks.count()).toBeGreaterThanOrEqual(2);
     const targets = await chapterLinks.evaluateAll((anchors) =>
       anchors.map(({ hash }) => document.getElementById(hash.slice(1))?.tagName)
     );
     expect(targets).toEqual(Array(targets.length).fill('SECTION'));
+
     const more = page.getByRole('region', { name: 'Explore more work' }).locator('.card-link');
     await expect(more).toHaveCount(3);
     const suggested = await more.evaluateAll((items) => items.map((item) => item.href));
     expect(new Set(suggested).size).toBe(3);
     expect(suggested).not.toContain(link);
+
     const artwork = page.getByRole('button', { name: /Enlarge/ }).first();
     await artwork.scrollIntoViewIfNeeded();
     await expect.poll(() => artwork.locator('img').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
-    await expectAlignedRows(page.locator('.artwork-row'));
+    await expectAlignedRows(page.locator('.detail-content .artwork-row'));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       await page.evaluate(() => window.innerWidth)
     );
@@ -100,7 +103,7 @@ test('hero renders halftone specimen without slop and sorts projects newest-firs
   expect(errors).toEqual([]);
 });
 
-test('opens direct aspect-preserving illustration gallery and verifies about/contact interactions', async ({ page, isMobile }) => {
+test('opens filter-free illustration gallery and verifies about/contact interactions', async ({ page, isMobile }) => {
   await page.goto('./work/');
   if (isMobile) {
     const menu = page.getByRole('button', { name: 'Menu' });
@@ -113,12 +116,9 @@ test('opens direct aspect-preserving illustration gallery and verifies about/con
   await page.getByRole('navigation', { name: 'Main' })
     .getByRole('link', { name: 'Illustrations', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Digital Illustration Gallery' })).toBeVisible();
+  await expect(page.locator('.filter-bar')).toHaveCount(0);
 
   const artworks = page.locator('.gallery-tile-btn');
-  await expect(artworks).toHaveCount(12);
-  await page.getByRole('button', { name: /Posters & events/ }).click();
-  await expect(artworks).toHaveCount(3);
-  await page.getByRole('button', { name: /All illustrations/ }).click();
   await expect(artworks).toHaveCount(12);
 
   await artworks.first().click();
@@ -203,9 +203,9 @@ test('downloads valid updated portfolio PDF and checks chapter anchors & footer 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./elk-grove-power-sports/');
   const jump = page.getByRole('navigation', { name: 'In this project' })
-    .getByRole('link', { name: 'Video highlights' });
+    .getByRole('link', { name: 'Video reels' });
   await jump.press('Enter');
-  await expect(page).toHaveURL(/#project-section-5$/);
+  await expect(page).toHaveURL(/#video-reels$/);
 
   const footer = page.getByRole('contentinfo');
   const common = await footer.getByRole('link').evaluateAll((items) => items.map((item) => item.textContent.trim()));

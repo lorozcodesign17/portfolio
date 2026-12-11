@@ -18,7 +18,7 @@ if (legacyRedirects[rawCurrent] && window.location.pathname !== new URL(current 
 
 const page = pages[current];
 const work = pages.work;
-const projects = [...work.covers].sort((a, b) => (b.sortDate || b.year).localeCompare(a.sortDate || a.year));
+const projects = work.covers;
 const nav = [['work', 'Designs'], ['illustrations', 'Illustrations'], ['contact', 'About Me']];
 const isDesign = current === 'work' || projects.some(({ slug }) => slug === current);
 const selected = isDesign ? 'work' : current === 'contact' ? 'contact' : 'illustrations';
@@ -29,6 +29,7 @@ const portfolioPdf = new URL('lizette-orozco-portfolio.pdf', root).href;
 const social = ['LinkedIn', 'Instagram', 'Email'].map((name, index) => [name, work.socials[index]]);
 const [linkedin, instagram, email] = social;
 const repo = import.meta.env.VITE_REPOSITORY_URL || 'https://github.com/lorozcodesign17/portfolio';
+const chapterId = (label) => label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function Icon({ name = 'diagonal', size = 16 }) {
   const shapes = {
@@ -42,7 +43,6 @@ function Icon({ name = 'diagonal', size = 16 }) {
     expand: 'M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6',
     copy: 'M8 8V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3M5 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z',
     check: 'm5 13 4 4L19 7',
-    sort: 'M3 6h14M3 12h10M3 18h6m10-2 3 3 3-3m-3 3V7',
     video: 'm15 10 5-3v10l-5-3ZM4 7h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z',
     music: 'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
   };
@@ -53,9 +53,9 @@ function Icon({ name = 'diagonal', size = 16 }) {
 }
 
 /**
- * Renders a halftone dot print specimen derived from Lizette's four-leaf clover
- * and calligraphic mark directly into the hero canvas. Samples the source composition
- * once and runs at 10 fps only while intersecting the viewport.
+ * Renders a circular halftone gradient field framing Lizette's pink four-leaf clover
+ * emblem directly into the hero canvas. Samples the bitmap once on mount and runs
+ * at 10 fps only while intersecting the viewport.
  */
 function HeroHalftone() {
   const canvasRef = useRef(null);
@@ -64,72 +64,63 @@ function HeroHalftone() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const logicalW = 540;
-    const logicalH = 450;
+    const size = 480;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = logicalW * dpr;
-    canvas.height = logicalH * dpr;
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
     ctx.scale(dpr, dpr);
 
-    const cell = 10;
-    const cols = Math.floor(logicalW / cell);
-    const rows = Math.floor(logicalH / cell);
+    const cell = 8;
+    const cols = Math.floor(size / cell);
+    const rows = Math.floor(size / cell);
 
-    // Offscreen channels: R = blush accent mask, G = primary paper ink luminance
+    // Offscreen channels: R = pink four-leaf clover, G = soft cobalt-periwinkle circular gradient
     const offscreen = document.createElement('canvas');
     offscreen.width = cols;
     offscreen.height = rows;
     const pen = offscreen.getContext('2d', { willReadFrequently: true });
     pen.clearRect(0, 0, cols, rows);
 
-    const cx = cols * 0.56;
-    const cy = rows * 0.46;
+    const cx = cols * 0.5;
+    const cy = rows * 0.5;
+    const circleRadius = cols * 0.45;
 
-    // Subtle stipple background ring pattern (Paper channel G)
-    const fieldGrad = pen.createRadialGradient(cx, cy, cols * 0.05, cx, cy, cols * 0.48);
-    fieldGrad.addColorStop(0, 'rgba(0, 140, 0, 0.36)');
-    fieldGrad.addColorStop(0.6, 'rgba(0, 90, 0, 0.22)');
-    fieldGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    // Circular radial gradient dot backdrop (subtle periwinkle tint fading into cobalt)
+    const fieldGrad = pen.createRadialGradient(cx, cy, cols * 0.04, cx, cy, circleRadius);
+    fieldGrad.addColorStop(0, 'rgb(0, 175, 0)');
+    fieldGrad.addColorStop(0.45, 'rgb(0, 130, 0)');
+    fieldGrad.addColorStop(0.78, 'rgb(0, 68, 0)');
+    fieldGrad.addColorStop(1, 'rgb(0, 0, 0)');
     pen.fillStyle = fieldGrad;
     pen.beginPath();
-    pen.arc(cx, cy, cols * 0.48, 0, Math.PI * 2);
+    pen.arc(cx, cy, circleRadius, 0, Math.PI * 2);
     pen.fill();
 
-    // Sweeping calligraphic arc echoing the script L from Lizette's logomark (Paper channel G)
-    pen.strokeStyle = 'rgb(0, 210, 0)';
-    pen.lineWidth = cols * 0.09;
-    pen.lineCap = 'round';
+    // Subtle circular border ring in the same periwinkle channel
+    pen.strokeStyle = 'rgb(0, 140, 0)';
+    pen.lineWidth = 1;
     pen.beginPath();
-    pen.moveTo(cols * 0.18, rows * 0.78);
-    pen.bezierCurveTo(cols * 0.12, rows * 0.28, cols * 0.52, rows * 0.08, cols * 0.42, rows * 0.42);
-    pen.bezierCurveTo(cols * 0.34, rows * 0.68, cols * 0.22, rows * 0.84, cols * 0.78, rows * 0.82);
+    pen.arc(cx, cy, cols * 0.41, 0, Math.PI * 2);
     pen.stroke();
 
-    // Orbital print registration circle
-    pen.strokeStyle = 'rgb(0, 165, 0)';
-    pen.lineWidth = 1.1;
-    pen.beginPath();
-    pen.arc(cx, cy, cols * 0.36, 0, Math.PI * 2);
-    pen.stroke();
-
-    // Four-leaf clover petals painted with soft radial volume (Blush channel R)
-    const leafRadius = cols * 0.13;
-    const offset = cols * 0.13;
+    // Symmetrical four-leaf clover emblem centered inside the circle (Blush channel R)
+    const leafRadius = cols * 0.132;
+    const offset = cols * 0.132;
     const drawHeartLeaf = (angle) => {
       pen.save();
       pen.translate(cx, cy);
       pen.rotate(angle);
-      const grad = pen.createRadialGradient(0, -offset * 1.15, 1, 0, -offset, leafRadius * 1.5);
-      grad.addColorStop(0, 'rgb(255, 40, 0)');
-      grad.addColorStop(0.7, 'rgb(215, 25, 0)');
-      grad.addColorStop(1, 'rgb(130, 10, 0)');
+      const grad = pen.createRadialGradient(0, -offset * 1.15, 0.5, 0, -offset * 1.1, leafRadius * 1.45);
+      grad.addColorStop(0, 'rgb(255, 0, 0)');
+      grad.addColorStop(0.7, 'rgb(225, 0, 0)');
+      grad.addColorStop(1, 'rgb(165, 0, 0)');
       pen.fillStyle = grad;
       pen.beginPath();
-      pen.moveTo(0, -1);
-      pen.bezierCurveTo(-leafRadius * 1.25, -offset * 0.9, -leafRadius * 0.95, -offset * 2.1, -leafRadius * 0.2, -offset * 1.85);
-      pen.lineTo(0, -offset * 1.55);
-      pen.lineTo(leafRadius * 0.2, -offset * 1.85);
-      pen.bezierCurveTo(leafRadius * 0.95, -offset * 2.1, leafRadius * 1.25, -offset * 0.9, 0, -1);
+      pen.moveTo(0, -cols * 0.032);
+      pen.bezierCurveTo(-leafRadius * 1.32, -offset * 0.92, -leafRadius * 0.96, -offset * 2.15, -leafRadius * 0.2, -offset * 1.88);
+      pen.lineTo(0, -offset * 1.56);
+      pen.lineTo(leafRadius * 0.2, -offset * 1.88);
+      pen.bezierCurveTo(leafRadius * 0.96, -offset * 2.15, leafRadius * 1.32, -offset * 0.92, 0, -cols * 0.032);
       pen.fill();
       pen.restore();
     };
@@ -138,29 +129,28 @@ function HeroHalftone() {
       drawHeartLeaf(angle);
     }
 
-    // Tapered stem (Paper channel G)
-    pen.strokeStyle = 'rgb(0, 235, 0)';
-    pen.lineWidth = 2.2;
-    pen.beginPath();
-    pen.moveTo(cx, cy + 1);
-    pen.quadraticCurveTo(cx + 1, cy + cols * 0.22, cx - cols * 0.08, cy + cols * 0.34);
-    pen.stroke();
-
     const pixels = pen.getImageData(0, 0, cols, rows).data;
     const dots = [];
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
         const i = (y * cols + x) * 4;
         const blush = pixels[i] / 255;
-        const paper = pixels[i + 1] / 255;
-        const light = Math.max(blush, paper);
-        if (light < 0.08) continue;
+        const circle = pixels[i + 1] / 255;
+        const isClover = blush > 0.25;
+        const strength = isClover ? blush : circle;
+        if (strength < 0.07) continue;
+
+        const px = x * cell + cell / 2;
+        const py = y * cell + cell / 2;
+        const radialRatio = Math.min(1, Math.hypot(x + 0.5 - cx, y + 0.5 - cy) / circleRadius);
+
         dots.push({
-          x: x * cell + cell / 2,
-          y: y * cell + cell / 2,
-          light,
-          isBlush: blush >= paper,
-          phase: (x * 0.28 + y * 0.19),
+          x: px,
+          y: py,
+          strength,
+          isClover,
+          radialRatio,
+          phase: x * 0.22 + y * 0.16,
         });
       }
     }
@@ -168,18 +158,21 @@ function HeroHalftone() {
     let pointer = null;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const draw = (step) => {
-      ctx.clearRect(0, 0, logicalW, logicalH);
+      ctx.clearRect(0, 0, size, size);
       for (const dot of dots) {
-        const wave = reduced ? 0 : Math.sin(dot.phase - step * 0.18) * 0.07;
+        const wave = reduced ? 0 : Math.sin(dot.phase - step * 0.18) * 0.045;
         let boost = 0;
         if (pointer && !reduced) {
-          const dx = dot.x - pointer.x;
-          const dy = dot.y - pointer.y;
-          const dist = Math.hypot(dx, dy);
+          const dist = Math.hypot(dot.x - pointer.x, dot.y - pointer.y);
           if (dist < 76) boost = (1 - dist / 76) * 0.22;
         }
-        const radius = Math.max(0.8, (dot.light + wave + boost) * (cell * 0.44));
-        ctx.fillStyle = dot.isBlush ? '#f0b9d1' : '#f5f6fb';
+        const radius = Math.max(0.7, (dot.strength + wave + boost) * (cell * 0.43));
+        if (dot.isClover) {
+          ctx.fillStyle = dot.strength > 0.85 ? '#ffd6e9' : '#f0b9d1';
+        } else {
+          const alpha = Math.max(0.14, 0.72 - dot.radialRatio * 0.5);
+          ctx.fillStyle = `rgba(148, 168, 246, ${alpha.toFixed(2)})`;
+        }
         ctx.beginPath();
         ctx.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
         ctx.fill();
@@ -192,8 +185,8 @@ function HeroHalftone() {
     const onMove = (event) => {
       const rect = canvas.getBoundingClientRect();
       pointer = {
-        x: ((event.clientX - rect.left) / rect.width) * logicalW,
-        y: ((event.clientY - rect.top) / rect.height) * logicalH,
+        x: ((event.clientX - rect.left) / rect.width) * size,
+        y: ((event.clientY - rect.top) / rect.height) * size,
       };
     };
     const onLeave = () => { pointer = null; };
@@ -209,7 +202,7 @@ function HeroHalftone() {
 
     const loop = (now) => {
       rafId = requestAnimationFrame(loop);
-      if (!visible || now - last < 100) return; // 10 fps print cadence
+      if (!visible || now - last < 100) return;
       last = now;
       draw(step++);
     };
@@ -223,7 +216,7 @@ function HeroHalftone() {
     };
   }, []);
 
-  return <figure className="hero-specimen" aria-label="Halftone dot specimen of Lizette Orozco four-leaf clover mark">
+  return <figure className="hero-specimen" aria-label="Circular gradient halftone specimen framing Lizette Orozco four-leaf clover emblem">
     <canvas ref={canvasRef} />
   </figure>;
 }
@@ -315,96 +308,18 @@ function Cards({ covers, compact = false }) {
   </div>;
 }
 
-const yearFilters = [
-  ['all', 'All years'],
-  ['2026', '2026'],
-  ['2025', '2025'],
-  ['2024', '2024'],
-];
-const disciplineFilters = [
-  ['all', 'All'],
-  ['identity', 'Brand identity'],
-  ['social', 'Social & content'],
-  ['print', 'Print & layout'],
-];
-
 function Designs() {
-  const initial = new URLSearchParams(window.location.search);
-  const [year, setYear] = useState(() => (['all', '2026', '2025', '2024'].includes(initial.get('year')) ? initial.get('year') : 'all'));
-  const [discipline, setDiscipline] = useState(() => (['all', 'identity', 'social', 'print'].includes(initial.get('discipline')) ? initial.get('discipline') : 'all'));
-  const [sortOrder, setSortOrder] = useState(() => (initial.get('sort') === 'oldest' ? 'oldest' : 'newest'));
-
-  useEffect(() => {
-    const params = new URLSearchParams();
-    if (year !== 'all') params.set('year', year);
-    if (discipline !== 'all') params.set('discipline', discipline);
-    if (sortOrder !== 'newest') params.set('sort', sortOrder);
-    const qs = params.toString();
-    const target = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
-    window.history.replaceState(null, '', target);
-  }, [year, discipline, sortOrder]);
-
-  const yearCounts = useMemo(() => {
-    const counts = { all: projects.length, '2026': 0, '2025': 0, '2024': 0 };
-    for (const p of projects) if (counts[p.year] !== undefined) counts[p.year] += 1;
-    return counts;
-  }, []);
-
-  const visibleProjects = useMemo(() => {
-    const list = projects.filter((p) =>
-      (year === 'all' || p.year === year) && (discipline === 'all' || p.discipline === discipline)
-    );
-    return sortOrder === 'newest' ? list : [...list].reverse();
-  }, [year, discipline, sortOrder]);
-
   return <>
     <Hero />
     <section className="work-section layout" id="selected-work" aria-labelledby="work-title">
       <div className="section-heading">
         <div>
           <h2 id="work-title">Selected work</h2>
-          <p className="section-sub">Six case studies sorted newest first from 2026 to 2024 across identity systems, print publications, and social campaigns</p>
+          <p className="section-sub">Case studies across brand identity systems, print publications, and social campaigns</p>
         </div>
         <a className="text-link" href={portfolioPdf} download>Download portfolio PDF <Icon name="down" /></a>
       </div>
-
-      <div className="filter-bar" role="region" aria-label="Filter projects by date and discipline">
-        <div className="filter-groups">
-          <div className="filter-group" role="group" aria-label="Filter by year">
-            <span className="filter-group-label">Date:</span>
-            {yearFilters.map(([key, label]) =>
-              <button key={key} type="button" className="filter-pill"
-                aria-pressed={year === key} onClick={() => setYear(key)}>
-                {label} <span className="filter-pill-count">{yearCounts[key]}</span>
-              </button>
-            )}
-          </div>
-          <div className="filter-group" role="group" aria-label="Filter by discipline">
-            <span className="filter-group-label">Discipline:</span>
-            {disciplineFilters.map(([key, label]) =>
-              <button key={key} type="button" className="filter-pill"
-                aria-pressed={discipline === key} onClick={() => setDiscipline(key)}>
-                {label}
-              </button>
-            )}
-          </div>
-        </div>
-        <button type="button" className="sort-toggle"
-          aria-label={`Sort order: ${sortOrder === 'newest' ? 'Newest first' : 'Chronological'}`}
-          onClick={() => setSortOrder((prev) => (prev === 'newest' ? 'oldest' : 'newest'))}>
-          <Icon name="sort" />
-          {sortOrder === 'newest' ? 'Newest first' : 'Chronological'}
-        </button>
-      </div>
-
-      {visibleProjects.length > 0
-        ? <Cards covers={visibleProjects} />
-        : <div className="filter-empty">
-            <p>No projects match {year} in {disciplineFilters.find(([k]) => k === discipline)?.[1]}</p>
-            <button type="button" className="action-button" onClick={() => { setYear('all'); setDiscipline('all'); }}>
-              Reset filters
-            </button>
-          </div>}
+      <Cards covers={projects} />
     </section>
   </>;
 }
@@ -434,7 +349,43 @@ function Footer() {
   </footer>;
 }
 
-function Artwork({ pictures, name, onOpen, eager = false }) {
+function ArtworkFigure({ picture, index, galleryOrder, name, onOpen, eager = false, gridItem = false }) {
+  const { url, alt, width, height, mat, caption, frame, fit } = picture;
+  const imgProps = {
+    src: image(url),
+    alt: alt || caption || `${name} artwork ${index + 1}`,
+    width,
+    height,
+    loading: 'eager',
+    decoding: eager ? 'sync' : 'async',
+  };
+  return <figure className={gridItem ? 'artwork-grid-tile' : undefined}>
+    <button className="artwork-frame" type="button"
+      onClick={(event) => onOpen(galleryOrder, index, name, event.currentTarget)}
+      aria-label={`Enlarge ${alt || caption || name + ' artwork ' + (index + 1)}`}>
+      <span className="artwork-image" data-mat={mat}
+        data-fit={fit}
+        data-badge={frame === 'badge' ? 'true' : undefined}>
+        <img {...imgProps} />
+      </span>
+      <span className="zoom-icon"><Icon name="expand" /></span>
+    </button>
+    {caption && <figcaption className="art-caption">{caption}</figcaption>}
+  </figure>;
+}
+
+function Artwork({ pictures, name, onOpen, eager = false, layout = 'rows' }) {
+  if (layout === 'grid') {
+    const ratio = pictures[0] ? pictures[0].width / pictures[0].height : 1;
+    const gridFormat = ratio < 0.9 ? 'portrait' : ratio <= 1.15 ? 'square' : 'landscape';
+    return <div className="artwork-grid" data-format={gridFormat}>
+      {pictures.map((picture, index) => (
+        <ArtworkFigure key={picture.url} picture={picture} index={index} galleryOrder={pictures}
+          name={name} onOpen={onOpen} eager={eager && index < 3} gridItem />
+      ))}
+    </div>;
+  }
+
   const aspect = (picture) => picture.width / picture.height;
   const formats = new Map();
   for (const picture of pictures) {
@@ -446,7 +397,8 @@ function Artwork({ pictures, name, onOpen, eager = false }) {
   const rows = [];
   for (const [format, group] of formats) {
     const ratios = group.map(aspect);
-    const mixed = Math.max(...ratios) / Math.min(...ratios) > 1.14;
+    const hasCoverFit = group.every((item) => item.fit === 'cover');
+    const mixed = !hasCoverFit && Math.max(...ratios) / Math.min(...ratios) > 1.14;
     const ordered = mixed ? group.toSorted((a, b) => aspect(a) - aspect(b)) : group;
     let outlier;
     if (mixed && ordered.length % 2) {
@@ -463,22 +415,10 @@ function Artwork({ pictures, name, onOpen, eager = false }) {
   const galleryOrder = rows.flatMap(({ items }) => items);
   return <div className="artwork">
     {rows.map(({ format, items }, rowIndex) => <div key={items[0].url} className="artwork-row" data-format={format}>
-      {items.map((picture) => {
-        const { url, alt, width, height, mat, caption, frame } = picture;
-        const index = galleryOrder.indexOf(picture);
-        return <figure key={url}>
-          <button className="artwork-frame" type="button"
-            onClick={(event) => onOpen(galleryOrder, index, name, event.currentTarget)}
-            aria-label={`Enlarge ${alt || caption || name + ' artwork ' + (index + 1)}`}>
-            <span className="artwork-image" data-mat={mat} data-badge={frame === 'badge' ? 'true' : undefined}>
-              <img src={image(url)} alt={alt || caption || `${name} artwork ${index + 1}`} width={width} height={height}
-                loading={eager && rowIndex === 0 ? 'eager' : 'lazy'} decoding="async" />
-            </span>
-            <span className="zoom-icon"><Icon name="expand" /></span>
-          </button>
-          {caption && <figcaption className="art-caption">{caption}</figcaption>}
-        </figure>;
-      })}
+      {items.map((picture) => (
+        <ArtworkFigure key={picture.url} picture={picture} index={galleryOrder.indexOf(picture)}
+          galleryOrder={galleryOrder} name={name} onOpen={onOpen} eager={eager && rowIndex === 0} />
+      ))}
     </div>)}
   </div>;
 }
@@ -500,7 +440,7 @@ function ProjectMedia({ urls, titles = [], singleTitle }) {
               <div className="embed-facade-content">
                 <span className="embed-facade-badge"><Icon name="music" /> Spotify playlist</span>
                 <strong>{singleTitle || 'Latest Tunes playlist on Spotify'}</strong>
-                <span>Click to load interactive player, or open in Spotify below</span>
+                <span>Load interactive Spotify player</span>
               </div>
             </button>}
       </div>
@@ -521,8 +461,7 @@ function ProjectMedia({ urls, titles = [], singleTitle }) {
               <img className="embed-facade-bg" src={image(posters[index % posters.length])} alt="" width="1200" height="659" />
               <div className="embed-facade-content">
                 <span className="embed-facade-badge"><Icon name="video" /> Play reel</span>
-                <strong>{label}</strong>
-                <span>Loads Adobe Creative Cloud video embed inside this frame</span>
+                <span>Interactive Adobe Cloud Video player</span>
               </div>
             </button>}
       </div>
@@ -563,7 +502,11 @@ function Lightbox({ dialog, selection, setSelection, onClose }) {
   </dialog>;
 }
 
-function Copy({ paragraphs, contact }) {
+const subheadingLabels = new Set([
+  'Deliverables', 'Skills', 'Tools', 'Strategic Focus', 'Strategic focus', 'Key Skills', 'Short-form production',
+]);
+
+function Copy({ paragraphs, contact, anchors }) {
   const [title, ...lines] = paragraphs.flatMap((text) => text.split(/\n+/))
     .filter((line) => line !== 'Resume' || !contact);
   if (contact && lines.every((line) => line.includes(':'))) {
@@ -580,32 +523,37 @@ function Copy({ paragraphs, contact }) {
   }
   return <div className="project-copy">
     <h2>{title}</h2>
-    {lines.length > 0 && <div className="copy-body">{lines.map((line, index) => {
-      if (['Deliverables', 'Skills', 'Tools', 'Strategic Focus', 'Key Skills'].includes(line)) {
-        return <h3 key={index}>{line}</h3>;
-      }
-      if (contact && line.startsWith('+1')) return <p key={index}><a href="tel:+12098516503">{line}</a></p>;
-      if (contact && line.includes('@')) return <p key={index}><a href={email[1]}>{line}</a></p>;
-      return <p key={index} className={index === 0 && !line.endsWith('.') && lines.length > 1 ? 'project-meta' : undefined}>{line}</p>;
-    })}</div>}
+    {(lines.length > 0 || anchors?.length > 0) && <div className="copy-body">
+      {lines.map((line, index) => {
+        if (subheadingLabels.has(line)) return <h3 key={index}>{line}</h3>;
+        if (contact && line.startsWith('+1')) return <p key={index}><a href="tel:+12098516503">{line}</a></p>;
+        if (contact && line.includes('@')) return <p key={index}><a href={email[1]}>{line}</a></p>;
+        return <p key={index} className={index === 0 && !line.endsWith('.') && lines.length > 1 ? 'project-meta' : undefined}>{line}</p>;
+      })}
+      {anchors?.length > 0 && <div className="project-links">{anchors.map(({ text, url }) =>
+        <a className="text-link" href={url} key={url} target="_blank" rel="noreferrer">{text} <Icon /></a>
+      )}</div>}
+    </div>}
   </div>;
 }
 
-const projectSection = (index) => `project-section-${index + 1}`;
-
 function Blocks({ blocks, onOpen, start = 0 }) {
   return blocks.map((block, index) => {
-    const id = projectSection(index + start);
+    const id = block.chapter ? chapterId(block.chapter) : `project-section-${index + start + 1}`;
+    const hasVisuals = Boolean(block.pictures?.length || block.frames?.length);
+    const hasInlineAnchors = Boolean(block.paragraphs && hasVisuals && block.anchors?.length);
     const mediaHeading = block.chapter && !block.paragraphs;
     return <section className="project-block" id={id} key={id}
       tabIndex={block.chapter ? -1 : undefined}
       aria-labelledby={mediaHeading ? `${id}-heading` : undefined}>
       {mediaHeading && <h2 className="project-media-heading" id={`${id}-heading`}>{block.chapter}</h2>}
-      {block.paragraphs && <Copy paragraphs={block.paragraphs} contact={current === 'contact'} />}
-      {block.pictures && <Artwork pictures={block.pictures} name={page.title} onOpen={onOpen} eager={index + start === 0} />}
+      {block.paragraphs && <Copy paragraphs={block.paragraphs} contact={current === 'contact'}
+        anchors={hasInlineAnchors ? block.anchors : undefined} />}
+      {block.pictures && <Artwork pictures={block.pictures} name={page.title} onOpen={onOpen}
+        eager={index + start === 0} layout={block.layout || 'rows'} />}
       {block.frames?.length > 0 && <ProjectMedia urls={block.frames} titles={block.frameTitles} singleTitle={block.frameTitle} />}
       {block.caption && <p className="art-caption">{block.caption}</p>}
-      {block.anchors?.length > 0 && <div className="project-links">{block.anchors.map(({ text, url }) =>
+      {!hasInlineAnchors && block.anchors?.length > 0 && <div className="project-links">{block.anchors.map(({ text, url }) =>
         <a className="text-link" href={url} key={url} target="_blank" rel="noreferrer">{text} <Icon /></a>
       )}</div>}
     </section>;
@@ -622,71 +570,106 @@ function PageHeading({ title, description, back }) {
   </div>;
 }
 
-function CaseOpening({ meta }) {
+function CaseOpening({ meta, onOpen }) {
   const [activeChapter, setActiveChapter] = useState(null);
+  const chapters = useMemo(
+    () => page.blocks.slice(1).filter((b) => b.chapter).map((b) => ({
+      label: b.chapter,
+      id: chapterId(b.chapter),
+    })),
+    [],
+  );
+
   useEffect(() => {
-    const headings = page.blocks
-      .map((b, i) => (b.chapter ? projectSection(i) : null))
-      .filter(Boolean);
-    if (!headings.length) return;
+    if (!chapters.length) return;
+    setActiveChapter(chapters[0].id);
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.find((e) => e.isIntersecting);
         if (visible) setActiveChapter(visible.target.id);
       },
-      { rootMargin: '-120px 0px -55% 0px' },
+      { rootMargin: '-128px 0px -55% 0px' },
     );
-    for (const id of headings) {
+    for (const { id } of chapters) {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [chapters]);
 
   const specs = page.specs;
-  return <header className="case-opening">
-    <a className="back-link" href={href()}><Icon name="left" /> All selected work</a>
-    <div className="case-lead">
-      <div>
-        <p className="case-meta">{meta.category} <span>{meta.timeline || meta.year}</span></p>
-        <h1>{meta.shortTitle || page.title}{meta.subtitle && <span>{meta.subtitle}</span>}</h1>
+  const leadVisual = page.blocks[0];
+
+  return <>
+    <header className="case-opening">
+      <a className="back-link" href={href()}><Icon name="left" /> All selected work</a>
+      <div className="case-lead">
+        <div>
+          <p className="case-meta">{meta.category} <span>{meta.timeline || meta.year}</span></p>
+          <h1>{meta.shortTitle || page.title}{meta.subtitle && <span>{meta.subtitle}</span>}</h1>
+        </div>
+        <p className="case-brief">{page.description}</p>
       </div>
-      <p className="case-brief">{page.description}</p>
-    </div>
 
-    {specs && <dl className="case-spec-grid" aria-label="Project specifications">
-      <div className="case-spec-item"><dt>Role</dt><dd>{specs.role}</dd></div>
-      <div className="case-spec-item"><dt>Timeline</dt><dd>{specs.timeline}</dd></div>
-      <div className="case-spec-item"><dt>Discipline</dt><dd>{specs.discipline}</dd></div>
-      <div className="case-spec-item"><dt>Tools</dt><dd>{specs.tools}</dd></div>
-    </dl>}
+      {specs && <dl className="case-spec-grid" aria-label="Project specifications">
+        <div className="case-spec-item"><dt>Role</dt><dd>{specs.role}</dd></div>
+        <div className="case-spec-item"><dt>Timeline</dt><dd>{specs.timeline}</dd></div>
+        <div className="case-spec-item"><dt>Discipline</dt><dd>{specs.discipline}</dd></div>
+        <div className="case-spec-item"><dt>Tools</dt><dd>{specs.tools}</dd></div>
+      </dl>}
 
-    {page.highlights?.length > 0 && <div className="case-highlights">
-      {page.highlights.map((item) => <div key={item.label} className="case-highlight-card">
-        <strong>{item.value}</strong>
-        <span>{item.label}</span>
-      </div>)}
-    </div>}
+      {leadVisual?.pictures && <div className="case-lead-media">
+        <Artwork pictures={leadVisual.pictures} name={page.title} onOpen={onOpen} eager />
+      </div>}
 
-    <nav className="project-chapters" aria-label="In this project">
-      {page.blocks.map(({ chapter }, index) => {
-        if (!chapter) return null;
-        const target = projectSection(index);
-        return <a href={`#${target}`} key={chapter} aria-current={activeChapter === target ? 'true' : undefined}>
-          {chapter} <Icon name="down" />
-        </a>;
-      })}
-    </nav>
-  </header>;
+      {page.highlights?.length > 0 && <div className="case-highlights">
+        {page.highlights.map((item) => <div key={item.label} className="case-highlight-card">
+          <strong>{item.value}</strong>
+          <span>{item.label}</span>
+        </div>)}
+      </div>}
+    </header>
+
+    {chapters.length > 0 && <nav className="project-chapters" aria-label="In this project">
+      {chapters.map(({ label, id }) => (
+        <a href={`#${id}`} key={id} onClick={() => setActiveChapter(id)}
+          aria-current={activeChapter === id ? 'true' : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>}
+  </>;
 }
 
 function Project({ onOpen }) {
   const index = projects.indexOf(project);
+  const previous = index > 0 ? projects[index - 1] : null;
+  const next = index < projects.length - 1 ? projects[index + 1] : null;
   const moreProjects = [...projects.slice(index + 1), ...projects.slice(0, index)].slice(0, 3);
+
   return <article className="layout detail-page case-study project-edition"
     style={{ '--project-accent': page.accent }}>
-    <CaseOpening meta={project} />
-    <div className="detail-content"><Blocks blocks={page.blocks} onOpen={onOpen} /></div>
+    <CaseOpening meta={project} onOpen={onOpen} />
+    <div className="detail-content">
+      <Blocks blocks={page.blocks.slice(1)} onOpen={onOpen} start={1} />
+    </div>
+
+    {(previous || next) && <nav className="case-pager" aria-label="Project sequence">
+      {previous
+        ? <a className="case-pager-link" href={href(previous.slug)}>
+            <span className="case-pager-dir"><Icon name="left" /> Previous project</span>
+            <strong>{previous.shortTitle || previous.title}</strong>
+          </a>
+        : <a className="case-pager-link" href={href()}>
+            <span className="case-pager-dir"><Icon name="left" /> Back to gallery</span>
+            <strong>All selected work</strong>
+          </a>}
+      {next && <a className="case-pager-link case-pager-link--next" href={href(next.slug)}>
+        <span className="case-pager-dir">Next project <Icon name="right" /></span>
+        <strong>{next.shortTitle || next.title}</strong>
+      </a>}
+    </nav>}
+
     <section className="more-projects" aria-labelledby="more-work-title">
       <div className="section-heading">
         <div>
@@ -699,13 +682,6 @@ function Project({ onOpen }) {
     </section>
   </article>;
 }
-
-const galleryCategories = [
-  ['all', 'All illustrations'],
-  ['posters', 'Posters & events'],
-  ['scenes', 'Scenes & characters'],
-  ['sketches', 'Sketchbook studies'],
-];
 
 function useMasonryColumnCount() {
   const getCount = () => {
@@ -725,36 +701,13 @@ function useMasonryColumnCount() {
 function IllustrationsGallery({ onOpen }) {
   const galleryPage = pages['digital-illustrations'];
   const allPictures = galleryPage.blocks[0].pictures;
-  const initialFilter = new URLSearchParams(window.location.search).get('filter') || 'all';
-  const [filter, setFilter] = useState(
-    galleryCategories.some(([k]) => k === initialFilter) ? initialFilter : 'all',
-  );
   const columnCount = useMasonryColumnCount();
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (filter === 'all') params.delete('filter');
-    else params.set('filter', filter);
-    const qs = params.toString();
-    window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
-  }, [filter]);
-
-  const counts = useMemo(() => {
-    const map = { all: allPictures.length, posters: 0, scenes: 0, sketches: 0 };
-    for (const pic of allPictures) if (map[pic.category] !== undefined) map[pic.category] += 1;
-    return map;
-  }, [allPictures]);
-
-  const filtered = useMemo(
-    () => (filter === 'all' ? allPictures : allPictures.filter((p) => p.category === filter)),
-    [allPictures, filter],
-  );
 
   // Shortest-column distribution keeps multi-column gallery bottoms aligned
   const columns = useMemo(() => {
     const cols = Array.from({ length: columnCount }, () => []);
     const heights = Array(columnCount).fill(0);
-    filtered.forEach((pic, index) => {
+    allPictures.forEach((pic, index) => {
       let shortest = 0;
       for (let i = 1; i < columnCount; i++) {
         if (heights[i] < heights[shortest]) shortest = i;
@@ -763,30 +716,16 @@ function IllustrationsGallery({ onOpen }) {
       heights[shortest] += pic.height / pic.width + 0.16;
     });
     return cols;
-  }, [filtered, columnCount]);
+  }, [allPictures, columnCount]);
 
   return <article className="layout detail-page">
     <PageHeading title={galleryPage.title} description={galleryPage.description} back={['work', 'All selected work']} />
-
-    <div className="filter-bar gallery-toolbar" role="region" aria-label="Filter illustrations by category">
-      <div className="filter-groups">
-        <div className="filter-group" role="group" aria-label="Illustration category">
-          {galleryCategories.map(([key, label]) =>
-            <button key={key} type="button" className="filter-pill"
-              aria-pressed={filter === key} onClick={() => setFilter(key)}>
-              {label} <span className="filter-pill-count">{counts[key]}</span>
-            </button>
-          )}
-        </div>
-      </div>
-      <span className="filter-group-label">Select any illustration to open full size</span>
-    </div>
 
     <div className="gallery-masonry">
       {columns.map((items, colIdx) => <div key={colIdx} className="gallery-column">
         {items.map(({ pic, index }) => <figure key={pic.url} className="gallery-tile">
           <button type="button" className="gallery-tile-btn" data-paper={pic.paperBg ? 'true' : undefined}
-            onClick={(e) => onOpen(filtered, index, galleryPage.title, e.currentTarget)}
+            onClick={(e) => onOpen(allPictures, index, galleryPage.title, e.currentTarget)}
             aria-label={`Enlarge ${pic.title} (${pic.medium})`}>
             <img src={image(pic.url)} alt={pic.alt} width={pic.width} height={pic.height}
               loading="eager" decoding="sync" />
@@ -894,30 +833,38 @@ function About({ onOpen }) {
 }
 
 function App() {
-  const dialog = useRef(null);
-  const opener = useRef(null);
   const [selection, setSelection] = useState({ pictures: [], index: 0, name: '' });
-  const open = (pictures, index, name, trigger) => {
-    opener.current = trigger;
+  const dialog = useRef(null);
+  const trigger = useRef(null);
+  const open = (pictures, index, name, element) => {
+    trigger.current = element;
     setSelection({ pictures, index, name });
-    dialog.current.showModal();
+    dialog.current?.showModal();
   };
+  useEffect(() => {
+    document.title = current === 'work' ? 'Lizette Orozco | Graphic Designer & Illustrator'
+      : current === 'illustrations' ? 'Illustrations | Lizette Orozco'
+      : `${page?.title || 'Portfolio'} | Lizette Orozco`;
+  }, []);
+
+  let body;
+  if (current === 'work') body = <Designs />;
+  else if (current === 'illustrations' || current === 'digital-illustrations') body = <IllustrationsGallery onOpen={open} />;
+  else if (current === 'contact') body = <About onOpen={open} />;
+  else if (project) body = <Project onOpen={open} />;
+  else body = <article className="layout detail-page">
+    <PageHeading title="Page not found" description="Try another project or illustration gallery page" back={['work', 'All selected work']} />
+  </article>;
 
   return <>
-    <div id="top" tabIndex={-1} />
+    <div id="top" />
     <Header />
-    <main id="main">
-      {!page && current !== 'illustrations' && <div className="layout detail-page">
-        <PageHeading title="Page not found" description="That portfolio route could not be found" back={['work', 'All selected work']} />
-      </div>}
-      {current === 'work' && <Designs />}
-      {(current === 'illustrations' || current === 'digital-illustrations') && <IllustrationsGallery onOpen={open} />}
-      {current === 'contact' && <About onOpen={open} />}
-      {project && <Project onOpen={open} />}
-    </main>
+    <main id="main" tabIndex={-1}>{body}</main>
     <Footer />
-    <Lightbox dialog={dialog} selection={selection} setSelection={setSelection}
-      onClose={() => opener.current?.focus({ preventScroll: true })} />
+    <Lightbox dialog={dialog} selection={selection} setSelection={setSelection} onClose={() => {
+      setSelection({ pictures: [], index: 0, name: '' });
+      trigger.current?.focus();
+    }} />
   </>;
 }
 
