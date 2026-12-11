@@ -211,6 +211,6 @@ test('downloads valid updated portfolio PDF and checks chapter anchors & footer 
   const common = await footer.getByRole('link').evaluateAll((items) => items.map((item) => item.textContent.trim()));
   expect(common).toEqual(expect.arrayContaining([
     'Lizette Orozco', 'lorozcodesign@gmail.com', 'Designs', 'Illustrations', 'About Me', 'Resume',
-    'Portfolio PDF', 'Instagram', 'LinkedIn', 'Back to top',
+    'Portfolio PDF', 'Instagram', 'LinkedIn', 'GitHub', 'Back to top',
   ]));
 });

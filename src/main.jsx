@@ -28,7 +28,7 @@ const image = (name) => new URL('artwork/' + name, root).href;
 const portfolioPdf = new URL('lizette-orozco-portfolio.pdf', root).href;
 const social = ['LinkedIn', 'Instagram', 'Email'].map((name, index) => [name, work.socials[index]]);
 const [linkedin, instagram, email] = social;
-const repo = import.meta.env.VITE_REPOSITORY_URL;
+const repo = import.meta.env.VITE_REPOSITORY_URL || 'https://github.com/lorozcodesign17/portfolio-';
 
 function Icon({ name = 'diagonal', size = 16 }) {
   const shapes = {
