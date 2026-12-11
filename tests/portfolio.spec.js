@@ -44,16 +44,22 @@ async function expectAlignedRows(rows) {
   }
 }
 
-test('hero renders simplified circular clover halftone without filters and matches original project order', async ({ page }) => {
+test('hero renders simplified circular clover halftone without filters and matches original project order', async ({ page, isMobile }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('./');
+  await expect(page).toHaveTitle('Lorozco Design');
+  const iconHref = await page.locator('link[rel="icon"]').getAttribute('href');
+  expect(iconHref).toBeTruthy();
+  const iconRes = await page.request.get(new URL(iconHref, page.url()).href);
+  expect(iconRes.status()).toBe(200);
   await expect(page.getByRole('heading', { level: 1, name: /Brand identity, print layout/i })).toBeVisible();
   await expect(page.locator('.filter-bar')).toHaveCount(0);
 
   const canvasBox = await page.locator('.hero-specimen canvas').boundingBox();
   expect(canvasBox).not.toBeNull();
   expect(canvasBox.width).toBeCloseTo(canvasBox.height, 0);
+  if (!isMobile) expect(canvasBox.width).toBeGreaterThanOrEqual(480);
 
   await page.getByRole('link', { name: 'Selected work' }).click();
   await expect(page).toHaveURL(/#selected-work$/);

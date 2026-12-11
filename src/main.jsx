@@ -64,13 +64,13 @@ function HeroHalftone() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const size = 480;
+    const size = 540;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = size * dpr;
     canvas.height = size * dpr;
     ctx.scale(dpr, dpr);
 
-    const cell = 8;
+    const cell = 9;
     const cols = Math.floor(size / cell);
     const rows = Math.floor(size / cell);
 
@@ -842,9 +842,7 @@ function App() {
     dialog.current?.showModal();
   };
   useEffect(() => {
-    document.title = current === 'work' ? 'Lizette Orozco | Graphic Designer & Illustrator'
-      : current === 'illustrations' ? 'Illustrations | Lizette Orozco'
-      : `${page?.title || 'Portfolio'} | Lizette Orozco`;
+    document.title = 'Lorozco Design';
   }, []);
 
   let body;
